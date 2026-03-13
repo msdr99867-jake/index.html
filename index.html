@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mom Cherie 💕</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#fff}
+
+/* CIELO */
+.scene{
+  position:relative;width:100%;height:100%;
+  background:linear-gradient(to top,#ff7a18,#ffb347,#87ceeb);
+  transition:background 2s ease
+}
+.scene.night{
+  background:linear-gradient(to top,#020024,#090979,#001b44)
+}
+
+h1{
+  position:absolute;top:16px;width:100%;
+  text-align:center;font-size:1.7rem;
+  z-index:10;text-shadow:0 0 14px rgba(0,0,0,.6)
+}
+
+/* CONTADOR */
+.counter{
+  position:absolute;left:16px;top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.45);
+  padding:22px;border-radius:20px;
+  backdrop-filter:blur(6px);
+  box-shadow:0 0 25px rgba(255,105,180,.6);
+  z-index:5
+}
+.counter .intro{
+  margin-bottom:10px;
+  font-style:italic;
+  color:#ffd6e8;
+}
+.counter div{margin:6px 0}
+
+/* SOL / LUNA */
+.sun{
+  position:absolute;width:150px;height:150px;
+  border-radius:50%;
+  left:55%;top:38%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff6a3,#ffd000,#ff9f00);
+  box-shadow:0 0 90px rgba(255,200,0,.9);
+  transition:all 2s ease
+}
+.scene.night .sun{
+  top:28%;left:65%;
+  width:120px;height:120px;
+  background:radial-gradient(circle,#fff,#cfe2ff,#9bbcff);
+  box-shadow:0 0 60px rgba(180,200,255,.9)
+}
+
+/* ESTRELLAS */
+.stars{position:absolute;inset:0;opacity:0;transition:opacity 2s;z-index:1}
+.scene.night .stars{opacity:1}
+.star{
+  position:absolute;width:2px;height:2px;
+  background:#fff;border-radius:50%;
+  box-shadow:0 0 6px #fff
+}
+
+/* MAR */
+.sea{
+  position:absolute;bottom:0;width:100%;height:30%;
+  background:linear-gradient(to top,#003f66,#0077b6,#4fc3f7)
+}
+.wave{
+  position:absolute;top:-30px;width:200%;height:80px;
+  background:rgba(255,255,255,.25);
+  border-radius:100%;
+  animation:wave 10s linear infinite
+}
+@keyframes wave{to{transform:translateX(-50%)}}
+
+/* ARENA */
+.sand{
+  position:absolute;bottom:30%;width:100%;height:40px;
+  background:linear-gradient(to top,#cfa76e,#e8c98f);
+  z-index:2
+}
+
+/* CORONA RADIANTE */
+.crown{
+  position:absolute;
+  bottom:36%;
+  right:14%;
+  font-size:64px;
+  cursor:pointer;
+  z-index:4;
+  filter:drop-shadow(0 0 25px gold)
+          drop-shadow(0 0 55px rgba(255,215,0,.9));
+  animation:pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+
+/* ESTRELLA FUGAZ */
+.shooting-star{
+  position:absolute;top:15%;left:-30%;
+  width:140px;height:2px;
+  background:linear-gradient(to right,transparent,#fff);
+  animation:shoot 1.6s ease-out forwards;
+  z-index:8
+}
+@keyframes shoot{
+  to{transform:translateX(140vw) translateY(40vh);opacity:0}
+}
+
+/* MENSAJE EFÍMERO */
+.wish{
+  position:absolute;top:45%;width:100%;
+  text-align:center;font-size:1.4rem;
+  opacity:0;z-index:9;
+  text-shadow:0 0 14px #fff;
+  animation:wish 3s ease forwards
+}
+@keyframes wish{
+  0%{opacity:0}
+  20%{opacity:1}
+  80%{opacity:1}
+  100%{opacity:0}
+}
+
+/* BOTONES */
+.controls{
+  position:absolute;bottom:16px;left:16px;
+  display:flex;gap:10px;z-index:10
+}
+.btn{
+  background:rgba(0,0,0,.55);
+  padding:12px 16px;border-radius:30px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,105,180,.6)
+}
+
+/* MODAL */
+.modal{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;align-items:center;
+  justify-content:center;z-index:20
+}
+.modal.show{display:flex}
+.card{
+  background:rgba(20,20,30,.9);
+  padding:22px;border-radius:18px;
+  box-shadow:0 0 30px rgba(255,105,180,.7);
+  text-align:center;max-width:90%
+}
+</style>
+</head>
+
+<body>
+
+<h1>Para Mom Cherie 💕<br>Siempre serás el amor de mi vida</h1>
+
+<div class="scene" id="scene">
+  <div class="stars" id="stars"></div>
+
+  <div class="counter" id="counter">
+    <div class="intro">Empecé a vivir feliz desde…</div>
+  </div>
+
+  <div class="sun"></div>
+
+  <div class="crown" id="crown">👑</div>
+
+  <div class="sand"></div>
+  <div class="sea"><div class="wave"></div></div>
+</div>
+
+<div class="controls">
+  <div class="btn" onclick="toggleNight()">🌙 Día / Noche</div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <h2>👑 Mi reina</h2>
+    <p>Aunque estemos lejos, siempre serás mi reina.</p>
+    <hr style="margin:12px 0;border-color:#ff9fcf">
+    <p style="font-size:.95rem;opacity:.9">
+      Tenía pensado pedirte que fueras mi novia de esta manera,  
+      pero ya que no se pudo, solo puedo decirte que estoy orgulloso de ti  
+      y que te amé, te amo y te amaré con todo mi ser.
+    </p>
+    <div class="btn" onclick="closeModal()">Cerrar</div>
+  </div>
+</div>
+
+<script>
+/* CONTADOR */
+const counter=document.getElementById('counter');
+const startDate=new Date('2024-02-29T00:00:00');
+
+function updateCounter(){
+  const now=new Date();
+  let d=Math.floor((now-startDate)/1000);
+  const s=d%60;d=Math.floor(d/60);
+  const m=d%60;d=Math.floor(d/60);
+  const h=d%24;d=Math.floor(d/24);
+  const days=d%7,weeks=Math.floor(d/7)%4,
+  months=Math.floor(d/30)%12,years=Math.floor(d/365);
+
+  counter.innerHTML=`
+    <div class="intro">Empecé a vivir feliz desde…</div>
+    <div><b>${years}</b> años</div>
+    <div><b>${months}</b> meses</div>
+    <div><b>${weeks}</b> semanas</div>
+    <div><b>${days}</b> días</div>
+    <div><b>${h}</b> horas</div>
+    <div><b>${m}</b> minutos</div>
+    <div><b>${s}</b> segundos</div>`;
+}
+setInterval(updateCounter,1000);updateCounter();
+
+/* ESTRELLAS */
+const stars=document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*60+'%';
+  stars.appendChild(s);
+}
+
+/* DÍA / NOCHE */
+const scene=document.getElementById('scene');
+function toggleNight(){
+  const wasNight=scene.classList.contains('night');
+  scene.classList.toggle('night');
+
+  if(!wasNight){
+    const star=document.createElement('div');
+    star.className='shooting-star';
+    document.body.appendChild(star);
+    setTimeout(()=>star.remove(),1600);
+
+    const wish=document.createElement('div');
+    wish.className='wish';
+    wish.innerText='Pide un deseo, mi amor ✨';
+    document.body.appendChild(wish);
+    setTimeout(()=>wish.remove(),3000);
+  }
+}
+
+/* MODAL */
+const crown=document.getElementById('crown');
+const modal=document.getElementById('modal');
+crown.onclick=()=>modal.classList.add('show');
+function closeModal(){modal.classList.remove('show')}
+</script>
+
+</body>
+</html>
